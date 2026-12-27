@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regex Railroad Lab</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/regex-ast.js" defer></script>
+  <script src="js/railroad-svg.js" defer></script>
+  <script src="js/redos-check.js" defer></script>
+  <script src="js/presets.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Regex Railroad Lab</h1>
+      <p class="subtitle">Diagrama vetorial, destaque de grupos, suíte de casos e checagem estática de ReDoS</p>
+    </div>
+    <div class="preset-bar">
+      <label for="preset-select">Preset</label>
+      <select id="preset-select"></select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel pattern-panel">
+      <div class="pattern-row">
+        <div class="field pattern-field">
+          <label for="pattern-input">Expressão regular</label>
+          <div class="regex-box">
+            <span class="slash">/</span>
+            <input id="pattern-input" type="text" spellcheck="false" autocomplete="off" aria-label="Expressão regular">
+            <span class="slash">/</span>
+            <input id="flags-input" class="flags-input" type="text" spellcheck="false" autocomplete="off" value="gm" maxlength="6" aria-label="Flags">
+          </div>
+        </div>
+        <div id="redos-badge" class="badge badge-low">ReDoS: baixo</div>
+      </div>
+      <p id="parse-error" class="error-banner" hidden></p>
+      <p id="preset-desc" class="muted"></p>
+    </section>
+
+    <section class="panel railroad-panel">
+      <div class="panel-header">
+        <h2>Diagrama Railroad</h2>
+        <div class="toolbar">
+          <button type="button" id="zoom-out" class="btn">-</button>
+          <span id="zoom-label" class="zoom-label">100%</span>
+          <button type="button" id="zoom-in" class="btn">+</button>
+          <button type="button" id="zoom-reset" class="btn">Reset</button>
+          <button type="button" id="export-svg" class="btn btn-primary">Exportar SVG</button>
+        </div>
+      </div>
+      <div id="railroad-viewport" class="railroad-viewport">
+        <div id="railroad-stage" class="railroad-stage"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Análise estática de ReDoS</h2>
+      </div>
+      <ul id="redos-list" class="finding-list"></ul>
+    </section>
+
+    <section class="panel split-grid">
+      <div>
+        <div class="panel-header">
+          <h2>Texto de teste</h2>
+          <span id="match-summary" class="muted">0 matches</span>
+        </div>
+        <textarea id="sample-input" rows="7" spellcheck="false" aria-label="Texto de teste"></textarea>
+        <h3>Destaque em tempo real</h3>
+        <pre id="highlight-output" class="highlight-box"></pre>
+      </div>
+      <div>
+        <div class="panel-header">
+          <h2>Grupos capturados</h2>
+        </div>
+        <div id="groups-output" class="groups-box"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Suíte de Testes</h2>
+        <span id="suite-summary" class="muted">0/0 passando</span>
+      </div>
+      <form id="suite-form" class="suite-form">
+        <input id="suite-case-input" type="text" placeholder="Novo caso de teste..." spellcheck="false" required>
+        <select id="suite-expect">
+          <option value="match">Deve casar</option>
+          <option value="no-match">Não deve casar</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Adicionar</button>
+      </form>
+      <ul id="suite-list" class="suite-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Regex Railroad Lab — execução local no navegador, sem envio de dados.</span>
+  </footer>
+</body>
+</html>
